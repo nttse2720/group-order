@@ -1,0 +1,46 @@
+// Cloudflare Pages advanced-mode worker: shared history API + static assets.
+// Needs a KV namespace bound to this project with variable name HISTORY.
+const SEED={"crosses":{"lemon jet live hash rosin baller":"Sour Papaya + Fruitopia"},"orders":[{"id":"mx5ngs00a9w","at":"2026-12-01T17:00:00.000Z","label":"Tuesday 12/1 restock","names":["Rich","Chong","Adam"],"lines":[{"k":"crimson cheesecake live hash rosin baller","name":"Crimson Cheesecake Live Hash Rosin Baller - S 4G","label":"Crimson Cheesecake Live Hash Rosin Baller - S 4G - S 4g","price":65,"g":4,"cat":"Concentrate","type":"Sativa","thc":"69.16%","cbd":null,"q":[1,0,0]},{"k":"ice cream cake live hash rosin baller","name":"Ice Cream Cake Live Hash Rosin Baller - I 4G","label":"Ice Cream Cake Live Hash Rosin Baller - I 4G - I 4g","price":65,"g":4,"cat":"Concentrate","type":"Indica","thc":"73.7%","cbd":"0.18%","q":[1,0,0]},{"k":"tropical thunder live hash rosin","name":"Tropical Thunder Live Hash Rosin - S 2G","label":"Tropical Thunder Live Hash Rosin - S 2G - S 2g","price":null,"g":2,"cat":"","type":"Sativa","thc":null,"cbd":null,"q":[1,1,1]},{"k":"huckleberry honey batter","name":"Huckleberry Honey Batter - I 2G","label":"Huckleberry Honey Batter - I 2G - I 2g","price":30,"g":2,"cat":"Concentrate","type":"Indica","thc":"68.57%","cbd":null,"q":[0,1,0]},{"k":"island grapefruit batter","name":"Island Grapefruit Batter - S 2G","label":"Island Grapefruit Batter - S 2G - S 2g","price":30,"g":2,"cat":"Concentrate","type":"Sativa","thc":"64.36%","cbd":null,"q":[0,1,0]},{"k":"nana's pudding live hash rosin baller","name":"Nana's Pudding Live Hash Rosin Baller - S 4G","label":"Nana's Pudding Live Hash Rosin Baller - S 4G - S 4g","price":65,"g":4,"cat":"Concentrate","type":"Sativa","thc":"69.3%","cbd":"0.13%","q":[0,1,1]},{"k":"lemon jet live hash rosin baller","name":"Lemon Jet Live Hash Rosin Baller - S 4G","label":"Lemon Jet Live Hash Rosin Baller - S 4G - S 4g","price":65,"g":4,"cat":"Concentrate","type":"Sativa","thc":null,"cbd":null,"q":[0,0,1]}],"bk":[{"k":"strawberry shortcake live hash rosin","name":"Strawberry Shortcake Live Hash Rosin - S 2G","label":"Strawberry Shortcake Live Hash Rosin - S 2G - S 2g","p":[1,0,0]},{"k":"ghost og live hash rosin","name":"Ghost OG Live Hash Rosin - I 2G","label":"Ghost OG Live Hash Rosin - I 2G - I 2g","p":[1,0,0]},{"k":"sfv og live hash rosin baller","name":"SFV OG Live Hash Rosin Baller - I 4G","label":"SFV OG Live Hash Rosin Baller - I 4G - I 4g","p":[1,0,0]},{"k":"colombian lemons live hash rosin","name":"Colombian Lemons Live Hash Rosin - S 2G","label":"Colombian Lemons Live Hash Rosin - S 2G","p":[0,1,0]},{"k":"lemon jet live hash rosin baller","name":"Lemon Jet Live Hash Rosin Baller - S 4G","label":"Lemon Jet Live Hash Rosin Baller - S 4G - S 4g","p":[0,1,0]},{"k":"amber rush live hash rosin baller","name":"Amber Rush Live Hash Rosin Baller - S 4G","label":"Amber Rush Live Hash Rosin Baller - S 4G - S 4g","p":[0,1,0]},{"k":"nana's nightcap live hash rosin","name":"Nana's Nightcap Live Hash Rosin - S 2G","label":"Nana's Nightcap Live Hash Rosin - S 2G - S 2g","p":[0,1,0]},{"k":"island grapefruit batter","name":"Island Grapefruit Batter - S 2G","label":"Island Grapefruit Batter - S 2G - S 2g","p":[0,0,1]},{"k":"feral fruitopia live hash rosin","name":"Feral Fruitopia Live Hash Rosin - S 2G","label":"Feral Fruitopia Live Hash Rosin - S 2G - S 2g","p":[0,0,1]}],"pt":[130,125,130],"imported":true},{"id":"mx5ngs00cyk","at":"2026-11-08T17:00:00.000Z","label":"Sunday 11/8 restock","names":["Chong","Rich","Adam"],"lines":[{"k":"island grapefruit batter","name":"Island Grapefruit Batter - S 2G","label":"Island Grapefruit Batter - S 2G - S 2g","price":30,"g":2,"cat":"Concentrate","type":"Sativa","thc":"64.36%","cbd":null,"q":[1,0,1]},{"k":"lemon larry live hash rosin baller","name":"Lemon Larry Live Hash Rosin Baller - S 4G","label":"Lemon Larry Live Hash Rosin Baller - S 4G - S 4g","price":65,"g":4,"cat":"Concentrate","type":"Sativa","thc":"67.37%","cbd":null,"q":[1,0,1]},{"k":"green crack batter baller","name":"Green Crack Batter Baller - S 4G","label":"Green Crack Batter Baller - S 4G - S 4g","price":null,"g":4,"cat":"","type":"Sativa","thc":null,"cbd":null,"q":[1,0,1]},{"k":"funk & cake live hash rosin baller","name":"Funk & Cake Live Hash Rosin Baller - I 4G","label":"Funk & Cake Live Hash Rosin Baller - I 4G - I 4g","price":null,"g":4,"cat":"","type":"Indica","thc":null,"cbd":null,"q":[0,1,0]},{"k":"fruitopia live hash rosin","name":"Fruitopia Live Hash Rosin - I 2G","label":"Fruitopia Live Hash Rosin - I 2G - I 2g","price":null,"g":2,"cat":"","type":"Indica","thc":null,"cbd":null,"q":[0,1,0]},{"k":"dulce de diablo live hash rosin baller","name":"Dulce De Diablo Live Hash Rosin Baller - I 4G","label":"Dulce De Diablo Live Hash Rosin Baller - I 4G - I 4g","price":null,"g":4,"cat":"","type":"Indica","thc":null,"cbd":null,"q":[0,1,0]}],"bk":[{"k":"lemon tart live hash rosin baller","name":"Lemon Tart Live Hash Rosin Baller - S 4G","label":"Lemon Tart Live Hash Rosin Baller - S 4G","p":[1,0,1]},{"k":"striped bananas live hash rosin baller","name":"Striped Bananas Live Hash Rosin Baller - I 4G","label":"Striped Bananas Live Hash Rosin Baller - I 4G - I 4g","p":[1,1,1]},{"k":"strawberry shortcake live hash rosin","name":"Strawberry Shortcake Live Hash Rosin - S 2G","label":"Strawberry Shortcake Live Hash Rosin - S 2G - S 2g","p":[0,1,0]}],"imported":true}],"notes":{"lemon larry live hash rosin baller":{"name":"Lemon Larry Live Hash Rosin Baller - S 4G","rate":{"Chong":4},"fav":{},"cm":[{"id":"mx5k4281","by":"Chong","text":"better than lemonhead delight, but stil no honey banana","at":"2026-12-02T03:18:59.905Z"}]}}};
+function applyOp(d,op){
+ const S=(v,n)=>String(v==null?"":v).slice(0,n);
+ d.crosses=d.crosses||{};d.strains=d.strains||[];
+ const nt=(k,name)=>{k=S(k,160);return d.notes[k]||(d.notes[k]={name:S(name||k,160),rate:{},fav:{},cm:[]})};
+ const same=(x,o)=>x.id===o.id||(x.label===o.label&&S(x.at,10)===S(o.at,10)&&!x.status&&!o.status);
+ const okO=o=>o&&o.id&&o.at&&Array.isArray(o.lines)&&Array.isArray(o.names);
+ const addOrd=(o,strict)=>{if(!okO(o))return;if(d.orders.some(x=>strict?x.id===o.id:same(x,o)))return;d.orders.push(o)};
+ const addCm=(n,c)=>{if(!c||!c.id||!c.text||n.cm.some(x=>x.id===c.id))return;n.cm.push({id:S(c.id,40),by:S(c.by,24),text:S(c.text,1000),at:S(c.at,40)})};
+ if(!op||typeof op!=="object")return;
+ if(op.t==="rate"){const n=nt(op.k,op.name),v=+op.v;if(v>=1&&v<=5)n.rate[S(op.by,24)]=v;else delete n.rate[S(op.by,24)]}
+ else if(op.t==="fav"){const n=nt(op.k,op.name);if(op.v)n.fav[S(op.by,24)]=1;else delete n.fav[S(op.by,24)]}
+ else if(op.t==="cm"){addCm(nt(op.k,op.name),op.c)}
+ else if(op.t==="delcm"){const n=d.notes[op.k];if(n)n.cm=n.cm.filter(c=>!(c.id===op.id&&c.by===op.by))}
+ else if(op.t==="order")addOrd(op.o,true);
+ else if(op.t==="setorder"){if(okO(op.o)){const i=d.orders.findIndex(x=>x.id===op.o.id);if(i>=0)d.orders[i]=op.o;else d.orders.push(op.o)}}
+ else if(op.t==="delorder")d.orders=d.orders.filter(o=>o.id!==op.id);
+ else if(op.t==="cross"){const k=S(op.k,160),v=S(op.v,120).trim();if(v)d.crosses[k]=v;else delete d.crosses[k]}
+ else if(op.t==="strains"){const have=new Set(d.strains.map(x=>x.toLowerCase()));(Array.isArray(op.v)?op.v:[]).slice(0,500).forEach(x=>{x=S(x,60).trim();if(x.length>=3&&!have.has(x.toLowerCase())&&d.strains.length<3000){have.add(x.toLowerCase());d.strains.push(x)}})}
+ else if(op.t==="merge"){(op.orders||[]).forEach(o=>addOrd(o));
+  Object.entries(op.crosses||{}).forEach(([k,v])=>{if(!d.crosses[k]&&v)d.crosses[S(k,160)]=S(v,120)});
+  Object.entries(op.notes||{}).forEach(([k,m])=>{if(!m)return;const n=nt(k,m.name);
+   Object.entries(m.rate||{}).forEach(([w,v])=>{if(n.rate[w]==null&&v>=1&&v<=5)n.rate[w]=+v});
+   Object.entries(m.fav||{}).forEach(([w,v])=>{if(n.fav[w]==null&&v)n.fav[w]=1});(m.cm||[]).forEach(c=>addCm(n,c))})}
+ d.orders.sort((a,b)=>String(b.at).localeCompare(String(a.at)));
+ Object.values(d.notes).forEach(n=>n.cm.sort((a,b)=>String(b.at).localeCompare(String(a.at))))}
+
+const J=(o,s=200)=>new Response(JSON.stringify(o),{status:s,headers:{"content-type":"application/json","cache-control":"no-store"}});
+export default{async fetch(req,env){
+ const u=new URL(req.url);
+ if(u.pathname!=="/api/history"&&u.pathname!=="/api/img")return env.ASSETS.fetch(req);
+ if(u.pathname==="/api/img"){let x;try{x=new URL(u.searchParams.get("u"))}catch(e){return J({error:"bad url"},400)}
+  if(x.protocol!=="https:"||!/(^|\.)weedmaps\.com$/.test(x.hostname))return J({error:"host not allowed"},403);
+  const r=await fetch(x.toString());
+  return new Response(r.body,{status:r.status,headers:{"content-type":r.headers.get("content-type")||"image/jpeg","cache-control":"public,max-age=86400"}})}
+ if(!env.HISTORY)return J({error:"KV binding HISTORY is missing"},501);
+ let d=await env.HISTORY.get("hist","json"),dirty=false;
+ if(!d){d=JSON.parse(JSON.stringify(SEED));dirty=true}
+ if(req.method==="POST"){
+  let b;try{b=await req.json()}catch(e){return J({error:"bad json"},400)}
+  const ops=Array.isArray(b.ops)?b.ops.slice(0,200):[];
+  for(const op of ops){try{applyOp(d,op);dirty=true}catch(e){}}}
+ if(dirty)await env.HISTORY.put("hist",JSON.stringify(d));
+ return J(d)}}
